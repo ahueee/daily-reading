@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日五篇</title>
+<meta name="claude:search" content="每天早上更新的閱讀清單，列出當天推薦的五篇中文文章，每篇附媒體來源、主題標籤、兩三句摘要與原文連結。像一張報紙的早報目錄，大號數字排在左側，適合在手機上快速掃讀後點開原文。下方可展開過去幾天的推薦。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, calm morning read; scanned in seconds on a phone
+   IDEA a Swiss railway timetable: five departures, each a numbered line to the original article
+   PICTURE the list itself, huge hanging numerals down the left edge
+   COLOUR white ground, black ink, signal red for the numerals and date rule, one grey; night #0e0e0e
+   TYPE Archivo wide 800 for numerals and date, Noto Sans TC for Chinese text
+   LAYOUT thick top rule, date header, then five rows: numeral column + text column; phone keeps the same two columns, narrower */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#f2f2f2);--grey:light-dark(#6b6b6b,#a3a3a3);--line:light-dark(#dcdcdc,#2c2c2c);--red:light-dark(#e4002b,#ff3b55);--chip:light-dark(#f2f2f2,#1d1d1d)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Heiti TC",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(16px,5vw) 56px;padding-left:max(16px,5vw,env(safe-area-inset-left,0px));padding-right:max(16px,5vw,env(safe-area-inset-right,0px))}
+header{border-top:10px solid var(--ink);padding-top:18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:end;border-bottom:3px solid var(--red);padding-bottom:14px}
+h1{margin:0;font-weight:900;font-size:clamp(30px,7vw,44px);line-height:1.05;letter-spacing:-.02em}
+.date{font-family:Archivo,"Noto Sans TC",sans-serif;font-stretch:112%;font-weight:800;font-size:clamp(22px,5vw,30px);line-height:1;white-space:nowrap;text-align:right}
+.sub{grid-column:1/-1;color:var(--grey);font-size:14px}
+ol{list-style:none;margin:0;padding:0}
+li{border-bottom:1px solid var(--line)}
+li a{display:grid;grid-template-columns:clamp(48px,13vw,84px) minmax(0,1fr);gap:0 clamp(10px,3vw,20px);padding:20px 0 22px;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+li a:hover h2,li a:focus-visible h2{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+li a:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+.n{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:clamp(44px,12vw,76px);line-height:.85;color:var(--red);letter-spacing:-.04em}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:var(--grey);margin-bottom:6px}
+.src{color:var(--ink);font-weight:700;font-size:14px}
+.tag{background:var(--chip);padding:1px 8px;border-radius:3px;white-space:nowrap}
+.slot{white-space:nowrap}
+h2{margin:0 0 8px;font-size:clamp(17px,4.4vw,20px);line-height:1.4;font-weight:700}
+p.sum{margin:0;font-size:16px;line-height:1.7}
+.go{display:inline-block;margin-top:10px;font-size:14px;font-weight:700;color:var(--red)}
+.empty{padding:40px 0;color:var(--grey)}
+details{margin-top:36px;border-top:3px solid var(--ink);padding-top:12px}
+summary{cursor:pointer;font-weight:700;font-size:16px;padding:10px 0;min-height:44px}
+.day{margin:14px 0 22px}
+.day h3{font-family:Archivo,"Noto Sans TC",sans-serif;font-stretch:112%;font-weight:800;font-size:18px;margin:0 0 6px}
+.day a{display:block;padding:8px 0;color:inherit;text-decoration:none;border-bottom:1px solid var(--line);font-size:15px;line-height:1.5}
+.day a span{color:var(--grey);font-size:13px;margin-left:6px;white-space:nowrap}
+footer{margin-top:28px;color:var(--grey);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>每日五篇</h1>
+    <div class="date" id="date"></div>
+    <div class="sub" id="sub">三篇來自你的固定清單，兩篇不限來源</div>
+  </header>
+  <ol id="list"><li class="empty">正在載入今天的推薦…</li></ol>
+  <details id="past" hidden><summary>前幾天的推薦</summary><div id="pastList"></div></details>
+  <footer>每天早上自動更新。點標題會開啟原文。</footer>
+</div>
+<script>
+{
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '#';
+  const wk = ['日','一','二','三','四','五','六'];
+  const fmt = d => { const [y,m,dd] = d.split('-').map(Number); const t = new Date(y, m-1, dd); return `${m}月${dd}日（${wk[t.getDay()]}）`; };
+  const short = d => { const [, m, dd] = d.split('-').map(Number); return `${m}/${dd}`; };
+
+  const render = data => {
+    const days = (data.days || []).slice().sort((a, b) => b.date.localeCompare(a.date));
+    const today = days[0];
+    const list = document.getElementById('list');
+    if (!today) { list.innerHTML = '<li class="empty">今天還沒有推薦。</li>'; return; }
+    document.getElementById('date').textContent = fmt(today.date);
+    list.innerHTML = today.picks.map((p, i) => `
+      <li><a href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener">
+        <div class="n">${i + 1}</div>
+        <div>
+          <div class="meta"><span class="src">${esc(p.source)}</span><span class="tag">${esc(p.tag)}</span><span class="slot">${esc(p.slot)}</span></div>
+          <h2>${esc(p.title)}</h2>
+          <p class="sum">${esc(p.summary)}</p>
+          <span class="go">讀原文 →</span>
+        </div>
+      </a></li>`).join('');
+    const past = days.slice(1, 15);
+    if (past.length) {
+      document.getElementById('past').hidden = false;
+      document.getElementById('pastList').innerHTML = past.map(d => `
+        <div class="day"><h3>${esc(fmt(d.date))}</h3>
+          ${d.picks.map(p => `<a href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener">${esc(p.title)}<span>${esc(p.source)}</span></a>`).join('')}
+        </div>`).join('');
+    }
+  };
+
+  fetch('picks.json', { cache: 'no-store' })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(render)
+    .catch(() => { document.getElementById('list').innerHTML = '<li class="empty">推薦清單載入失敗，請稍後重新整理。</li>'; });
+}
+</script>
+</body>
+</html>
