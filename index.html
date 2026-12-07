@@ -4,99 +4,146 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>每日五篇</title>
-<meta name="claude:search" content="每天早上更新的閱讀清單，列出當天推薦的五篇中文文章，每篇附媒體來源、主題標籤、兩三句摘要與原文連結。像一張報紙的早報目錄，大號數字排在左側，適合在手機上快速掃讀後點開原文。下方可展開過去幾天的推薦。">
+<meta name="claude:search" content="每天早上更新的中文閱讀清單，五篇推薦文章疊成一疊彩色卡片，往上滑時最上面的卡片滑開、露出下一張。每張卡片有媒體來源、主題標籤、襯線大標題、兩三句摘要與原文連結。淺灰底、螢光黃與深紫等鮮豔色塊，下方以文章格狀列出過去的推薦。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:opsz,wght@6..72,400&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday, calm morning read; scanned in seconds on a phone
-   IDEA a Swiss railway timetable: five departures, each a numbered line to the original article
-   PICTURE the list itself, huge hanging numerals down the left edge
-   COLOUR white ground, black ink, signal red for the numerals and date rule, one grey; night #0e0e0e
-   TYPE Archivo wide 800 for numerals and date, Noto Sans TC for Chinese text
-   LAYOUT thick top rule, date header, then five rows: numeral column + text column; phone keeps the same two columns, narrower */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#f2f2f2);--grey:light-dark(#6b6b6b,#a3a3a3);--line:light-dark(#dcdcdc,#2c2c2c);--red:light-dark(#e4002b,#ff3b55);--chip:light-dark(#f2f2f2,#1d1d1d)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+/* VOICE everyday morning read, quiet and editorial like a small venture studio's site
+   IDEA a deck of printed colour cards on a grey desk: lift the top card away to reveal the next
+   PICTURE the stack itself, five flat colour cards with serif headlines, edges of the cards below peeking out
+   COLOUR grey #d9d9d9 ground, black ink; cards in acid lime, deep purple, white, coral, cobalt
+   TYPE Noto Serif TC + Newsreader for headlines (Signifier stand-in), Noto Sans TC + Inter for 14–16px details (Die Grotesk stand-in)
+   LAYOUT thin top bar, 48px serif headline, then a sticky stage where cards slide up one by one; archive grid of white cards below */
+:root{color-scheme:light;--bg:#d9d9d9;--ink:#000;--soft:#333;--line:#000;--serif:"Newsreader","Noto Serif TC",Georgia,serif;--sans:"Inter","Noto Sans TC",-apple-system,"PingFang TC","Helvetica Neue",sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Heiti TC",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
-.wrap{max-width:760px;margin:0 auto;padding:0 max(16px,5vw) 56px;padding-left:max(16px,5vw,env(safe-area-inset-left,0px));padding-right:max(16px,5vw,env(safe-area-inset-right,0px))}
-header{border-top:10px solid var(--ink);padding-top:18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:end;border-bottom:3px solid var(--red);padding-bottom:14px}
-h1{margin:0;font-weight:900;font-size:clamp(30px,7vw,44px);line-height:1.05;letter-spacing:-.02em}
-.date{font-family:Archivo,"Noto Sans TC",sans-serif;font-stretch:112%;font-weight:800;font-size:clamp(22px,5vw,30px);line-height:1;white-space:nowrap;text-align:right}
-.sub{grid-column:1/-1;color:var(--grey);font-size:14px}
-ol{list-style:none;margin:0;padding:0}
-li{border-bottom:1px solid var(--line)}
-li a{display:grid;grid-template-columns:clamp(48px,13vw,84px) minmax(0,1fr);gap:0 clamp(10px,3vw,20px);padding:20px 0 22px;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
-li a:hover h2,li a:focus-visible h2{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-li a:focus-visible{outline:3px solid var(--red);outline-offset:4px}
-.n{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:clamp(44px,12vw,76px);line-height:.85;color:var(--red);letter-spacing:-.04em}
-.meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:var(--grey);margin-bottom:6px}
-.src{color:var(--ink);font-weight:700;font-size:14px}
-.tag{background:var(--chip);padding:1px 8px;border-radius:3px;white-space:nowrap}
-.slot{white-space:nowrap}
-h2{margin:0 0 8px;font-size:clamp(17px,4.4vw,20px);line-height:1.4;font-weight:700}
-p.sum{margin:0;font-size:16px;line-height:1.7}
-.go{display:inline-block;margin-top:10px;font-size:14px;font-weight:700;color:var(--red)}
-.empty{padding:40px 0;color:var(--grey)}
-details{margin-top:36px;border-top:3px solid var(--ink);padding-top:12px}
-summary{cursor:pointer;font-weight:700;font-size:16px;padding:10px 0;min-height:44px}
-.day{margin:14px 0 22px}
-.day h3{font-family:Archivo,"Noto Sans TC",sans-serif;font-stretch:112%;font-weight:800;font-size:18px;margin:0 0 6px}
-.day a{display:block;padding:8px 0;color:inherit;text-decoration:none;border-bottom:1px solid var(--line);font-size:15px;line-height:1.5}
-.day a span{color:var(--grey);font-size:13px;margin-left:6px;white-space:nowrap}
-footer{margin-top:28px;color:var(--grey);font-size:13px}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px))}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:20px;font-size:14px}
+.mark{font-weight:500;line-height:1.15}
+.btn{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--line);text-decoration:none;font-size:14px;white-space:nowrap}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.hero{padding:clamp(56px,11vw,120px) 0 clamp(36px,6vw,64px)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,6.4vw,52px);line-height:1.13;letter-spacing:-.01em;margin:0;max-width:16em;text-wrap:balance}
+.lede{margin:18px 0 0;font-size:16px;color:var(--soft);max-width:34em}
+.stack{position:relative}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.card{position:absolute;left:0;right:0;top:max(16px,5svh);height:min(86svh,720px);margin:0 auto;width:min(100% - 32px,760px);display:flex;flex-direction:column;padding:clamp(20px,4.5vw,44px);text-decoration:none;will-change:transform;transform-origin:50% 0;border-radius:2px;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.card:focus-visible{outline:3px solid #000;outline-offset:4px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;line-height:1.4}
+.num{font-family:var(--serif);font-size:18px}
+.src{font-weight:500}
+.tag{white-space:nowrap;opacity:.85}
+.card h2{font-family:var(--serif);font-weight:400;font-size:clamp(26px,5.6vw,44px);line-height:1.2;letter-spacing:-.01em;margin:auto 0 0;padding-top:24px;text-wrap:balance}
+.sum{margin:18px 0 0;font-size:16px;line-height:1.65;max-width:36em}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px;padding-top:14px;border-top:1px solid currentColor;font-size:14px}
+.go{font-weight:500;white-space:nowrap}
+.slot{opacity:.8}
+.hint{position:absolute;left:0;right:0;bottom:max(10px,2svh);text-align:center;font-size:13px;color:var(--soft);transition:opacity .3s}
+.archive{padding:clamp(64px,10vw,120px) 0 72px}
+.archive h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 28px}
+.day{margin-bottom:40px}
+.day h4{font-size:14px;font-weight:500;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
+.item{display:flex;flex-direction:column;background:#fff;padding:20px 18px;text-decoration:none;min-height:190px}
+.item b{font-weight:400;font-family:var(--serif);font-size:19px;line-height:1.3;margin:8px 0 12px}
+.item small{font-size:13px;color:var(--soft)}
+.item span{margin-top:auto;font-size:14px}
+.item:hover span{text-decoration:underline}
+.empty{padding:24px 0;color:var(--soft)}
+footer{padding:28px 0 48px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){.stack{height:auto!important}.stage{position:static;height:auto;overflow:visible;display:grid;gap:12px}.card{position:relative;top:auto;height:auto;min-height:70svh;transform:none!important}.hint{display:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <h1>每日五篇</h1>
-    <div class="date" id="date"></div>
-    <div class="sub" id="sub">三篇來自你的固定清單，兩篇不限來源</div>
-  </header>
-  <ol id="list"><li class="empty">正在載入今天的推薦…</li></ol>
-  <details id="past" hidden><summary>前幾天的推薦</summary><div id="pastList"></div></details>
-  <footer>每天早上自動更新。點標題會開啟原文。</footer>
+  <div class="bar"><div class="mark">每日<br>五篇</div><a class="btn" href="#archive">過去的推薦</a></div>
+  <section class="hero">
+    <h1 id="headline">今天讀這五篇</h1>
+    <p class="lede" id="lede">三篇來自你的固定清單，兩篇不限來源。往上滑，一張一張翻。</p>
+  </section>
+</div>
+<div class="stack" id="stack"><div class="stage" id="stage"><p class="empty wrap">正在載入今天的推薦…</p></div></div>
+<div class="wrap">
+  <section class="archive" id="archive"><h3>過去的推薦</h3><div id="pastList"><p class="empty">這裡會累積每天的推薦。</p></div></section>
+  <footer>每天早上 6:30 自動更新。點卡片開啟原文。</footer>
 </div>
 <script>
 {
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '#';
   const wk = ['日','一','二','三','四','五','六'];
-  const fmt = d => { const [y,m,dd] = d.split('-').map(Number); const t = new Date(y, m-1, dd); return `${m}月${dd}日（${wk[t.getDay()]}）`; };
-  const short = d => { const [, m, dd] = d.split('-').map(Number); return `${m}/${dd}`; };
+  const fmt = d => { const [y,m,dd] = d.split('-').map(Number); return `${m}月${dd}日（${wk[new Date(y,m-1,dd).getDay()]}）`; };
+  const palette = [
+    {bg:'#d8ff00', fg:'#000'},
+    {bg:'#66006f', fg:'#fff'},
+    {bg:'#ff6b4a', fg:'#000'},
+    {bg:'#ffffff', fg:'#000'},
+    {bg:'#2438ff', fg:'#fff'}
+  ];
+  const stack = document.getElementById('stack');
+  const stage = document.getElementById('stage');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cards = [];
+
+  const layout = () => {
+    if (reduce || !cards.length) return;
+    const vh = stage.clientHeight || innerHeight;
+    const step = vh * 0.8;
+    stack.style.height = `${(cards.length - 1) * step + vh}px`;
+    const p = Math.max(0, (scrollY - stack.offsetTop) / step);
+    cards.forEach((c, i) => {
+      const t = Math.min(1, Math.max(0, p - i));
+      if (i < cards.length - 1 && p > i) {
+        c.style.transform = `translateY(${-t * vh * 1.05}px) rotate(${-t * 3}deg)`;
+      } else {
+        const depth = Math.min(3, Math.max(0, i - p));
+        c.style.transform = `translateY(${depth * 14}px) scale(${1 - depth * 0.04})`;
+      }
+    });
+    hint.style.opacity = p > 0.15 ? 0 : 1;
+  };
+  let hint = document.createElement('div');
+  let ticking = false;
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; layout(); }); } };
 
   const render = data => {
     const days = (data.days || []).slice().sort((a, b) => b.date.localeCompare(a.date));
     const today = days[0];
-    const list = document.getElementById('list');
-    if (!today) { list.innerHTML = '<li class="empty">今天還沒有推薦。</li>'; return; }
-    document.getElementById('date').textContent = fmt(today.date);
-    list.innerHTML = today.picks.map((p, i) => `
-      <li><a href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener">
-        <div class="n">${i + 1}</div>
-        <div>
-          <div class="meta"><span class="src">${esc(p.source)}</span><span class="tag">${esc(p.tag)}</span><span class="slot">${esc(p.slot)}</span></div>
-          <h2>${esc(p.title)}</h2>
-          <p class="sum">${esc(p.summary)}</p>
-          <span class="go">讀原文 →</span>
-        </div>
-      </a></li>`).join('');
-    const past = days.slice(1, 15);
+    if (!today) { stage.innerHTML = '<p class="empty wrap">今天還沒有推薦。</p>'; return; }
+    document.getElementById('headline').textContent = `${fmt(today.date)}，今天讀這五篇`;
+    stage.innerHTML = today.picks.map((p, i) => {
+      const c = palette[i % palette.length];
+      return `<a class="card" href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener" style="background:${c.bg};color:${c.fg};z-index:${100 - i}">
+        <div class="top"><span><span class="num">0${i + 1}</span>　<span class="src">${esc(p.source)}</span></span><span class="tag">${esc(p.tag)}</span></div>
+        <h2>${esc(p.title)}</h2>
+        <p class="sum">${esc(p.summary)}</p>
+        <div class="foot"><span class="slot">${esc(p.slot)}</span><span class="go">讀原文 →</span></div>
+      </a>`;
+    }).join('');
+    hint.className = 'hint';
+    hint.textContent = '往上滑看下一篇';
+    stage.appendChild(hint);
+    cards = [...stage.querySelectorAll('.card')];
+
+    const past = days.slice(1);
     if (past.length) {
-      document.getElementById('past').hidden = false;
       document.getElementById('pastList').innerHTML = past.map(d => `
-        <div class="day"><h3>${esc(fmt(d.date))}</h3>
-          ${d.picks.map(p => `<a href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener">${esc(p.title)}<span>${esc(p.source)}</span></a>`).join('')}
-        </div>`).join('');
+        <div class="day"><h4>${esc(fmt(d.date))}</h4><div class="grid">
+          ${d.picks.map(p => `<a class="item" href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener"><small>${esc(p.source)}・${esc(p.tag)}</small><b>${esc(p.title)}</b><span>讀原文 →</span></a>`).join('')}
+        </div></div>`).join('');
     }
+    layout();
   };
 
-  fetch('picks.json', { cache: 'no-store' })
+  addEventListener('scroll', onScroll, {passive: true});
+  addEventListener('resize', onScroll);
+  fetch('picks.json', {cache: 'no-store'})
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(render)
-    .catch(() => { document.getElementById('list').innerHTML = '<li class="empty">推薦清單載入失敗，請稍後重新整理。</li>'; });
+    .catch(() => { stage.innerHTML = '<p class="empty wrap">推薦清單載入失敗，請稍後重新整理。</p>'; });
 }
 </script>
 </body>
