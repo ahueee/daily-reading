@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>每日五篇</title>
-<meta name="claude:search" content="每天早上更新的中文閱讀清單，五篇推薦文章疊成一疊彩色卡片，往上滑時最上面的卡片滑開、露出下一張。每張卡片有媒體來源、主題標籤、襯線大標題、兩三句摘要與原文連結。淺灰底、螢光黃與深紫等鮮豔色塊，下方以文章格狀列出過去的推薦。">
+<meta name="claude:search" content="每日更新的中文閱讀清單，頂端只顯示日期，五篇推薦文章疊成一疊彩色卡片，往上滑時最上面的卡片滑開、露出下一張。每張卡片有媒體來源、主題標籤、襯線大標題、兩三句摘要與原文連結。淺灰底、螢光黃與深紫等鮮豔色塊，下方以文章格狀列出過去的推薦。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:opsz,wght@6..72,400&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@400;500&display=swap" rel="stylesheet">
@@ -25,9 +25,8 @@ a{color:inherit}
 .mark{font-weight:500;line-height:1.15}
 .btn{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--line);text-decoration:none;font-size:14px;white-space:nowrap}
 .btn:hover{background:var(--ink);color:var(--bg)}
-.hero{padding:clamp(56px,11vw,120px) 0 clamp(36px,6vw,64px)}
-h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,6.4vw,52px);line-height:1.13;letter-spacing:-.01em;margin:0;max-width:16em;text-wrap:balance}
-.lede{margin:18px 0 0;font-size:16px;color:var(--soft);max-width:34em}
+.hero{padding:clamp(28px,5vw,48px) 0 4px}
+h1{font-family:var(--serif);font-weight:400;font-size:18px;line-height:1.4;margin:0;min-height:1.4em}
 .stack{position:relative}
 .stage{position:sticky;top:0;height:100svh;overflow:hidden}
 .card{position:absolute;left:0;right:0;top:max(16px,5svh);height:min(86svh,720px);margin:0 auto;width:min(100% - 32px,760px);display:flex;flex-direction:column;padding:clamp(20px,4.5vw,44px);text-decoration:none;will-change:transform;transform-origin:50% 0;border-radius:2px;box-shadow:0 1px 0 rgba(0,0,0,.08)}
@@ -38,10 +37,8 @@ h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,6.4vw,52px);lin
 .tag{white-space:nowrap;opacity:.85}
 .card h2{font-family:var(--serif);font-weight:400;font-size:clamp(26px,5.6vw,44px);line-height:1.2;letter-spacing:-.01em;margin:auto 0 0;padding-top:24px;text-wrap:balance}
 .sum{margin:18px 0 0;font-size:16px;line-height:1.65;max-width:36em}
-.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px;padding-top:14px;border-top:1px solid currentColor;font-size:14px}
+.foot{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-top:22px;padding-top:14px;border-top:1px solid currentColor;font-size:14px}
 .go{font-weight:500;white-space:nowrap}
-.slot{opacity:.8}
-.hint{position:absolute;left:0;right:0;bottom:max(10px,2svh);text-align:center;font-size:13px;color:var(--soft);transition:opacity .3s}
 .archive{padding:clamp(64px,10vw,120px) 0 72px}
 .archive h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 28px}
 .day{margin-bottom:40px}
@@ -53,22 +50,19 @@ h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,6.4vw,52px);lin
 .item span{margin-top:auto;font-size:14px}
 .item:hover span{text-decoration:underline}
 .empty{padding:24px 0;color:var(--soft)}
-footer{padding:28px 0 48px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
-@media (prefers-reduced-motion:reduce){.stack{height:auto!important}.stage{position:static;height:auto;overflow:visible;display:grid;gap:12px}.card{position:relative;top:auto;height:auto;min-height:70svh;transform:none!important}.hint{display:none}}
+@media (prefers-reduced-motion:reduce){.stack{height:auto!important}.stage{position:static;height:auto;overflow:visible;display:grid;gap:12px}.card{position:relative;top:auto;height:auto;min-height:70svh;transform:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="bar"><div class="mark">每日<br>五篇</div><a class="btn" href="#archive">過去的推薦</a></div>
+  <div class="bar"><div class="mark">Daily<br>Five</div><a class="btn" href="#archive">過去的推薦</a></div>
   <section class="hero">
-    <h1 id="headline">今天讀這五篇</h1>
-    <p class="lede" id="lede">三篇來自你的固定清單，兩篇不限來源。往上滑，一張一張翻。</p>
+    <h1 id="headline"></h1>
   </section>
 </div>
 <div class="stack" id="stack"><div class="stage" id="stage"><p class="empty wrap">正在載入今天的推薦…</p></div></div>
 <div class="wrap">
   <section class="archive" id="archive"><h3>過去的推薦</h3><div id="pastList"><p class="empty">這裡會累積每天的推薦。</p></div></section>
-  <footer>每天早上 6:30 自動更新。點卡片開啟原文。</footer>
 </div>
 <script>
 {
@@ -103,9 +97,7 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line);font-size:13px;color
         c.style.transform = `translateY(${depth * 14}px) scale(${1 - depth * 0.04})`;
       }
     });
-    hint.style.opacity = p > 0.15 ? 0 : 1;
   };
-  let hint = document.createElement('div');
   let ticking = false;
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; layout(); }); } };
 
@@ -113,19 +105,16 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line);font-size:13px;color
     const days = (data.days || []).slice().sort((a, b) => b.date.localeCompare(a.date));
     const today = days[0];
     if (!today) { stage.innerHTML = '<p class="empty wrap">今天還沒有推薦。</p>'; return; }
-    document.getElementById('headline').textContent = `${fmt(today.date)}，今天讀這五篇`;
+    document.getElementById('headline').textContent = fmt(today.date);
     stage.innerHTML = today.picks.map((p, i) => {
       const c = palette[i % palette.length];
       return `<a class="card" href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener" style="background:${c.bg};color:${c.fg};z-index:${100 - i}">
         <div class="top"><span><span class="num">0${i + 1}</span>　<span class="src">${esc(p.source)}</span></span><span class="tag">${esc(p.tag)}</span></div>
         <h2>${esc(p.title)}</h2>
         <p class="sum">${esc(p.summary)}</p>
-        <div class="foot"><span class="slot">${esc(p.slot)}</span><span class="go">讀原文 →</span></div>
+        <div class="foot"><span class="go">讀原文 →</span></div>
       </a>`;
     }).join('');
-    hint.className = 'hint';
-    hint.textContent = '往上滑看下一篇';
-    stage.appendChild(hint);
     cards = [...stage.querySelectorAll('.card')];
 
     const past = days.slice(1);
