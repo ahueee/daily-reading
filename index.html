@@ -27,7 +27,7 @@ a{color:inherit}
 .btn:hover{background:var(--ink);color:var(--bg)}
 .hero{padding:clamp(28px,5vw,48px) 0 4px}
 h1{font-family:var(--serif);font-weight:400;font-size:18px;line-height:1.4;margin:0;min-height:1.4em}
-.stack{--T:16px;--H:min(82svh,700px);--peek:10px;--step:calc(var(--H) + var(--T));position:relative;height:calc((var(--n,1) - 1) * var(--step) + var(--T) + var(--H) + 3 * var(--peek) + 24px)}
+.stack{--H:min(78svh,700px);--peek:10px;--T:max(12px,calc((100svh - var(--H) - 3 * var(--peek)) / 2));--step:calc(var(--H) + var(--T));position:relative;height:calc((var(--n,1) - 1) * var(--step) + var(--T) + var(--H) + 3 * var(--peek) + 24px)}
 .lane{position:absolute;left:0;right:0;top:0;height:calc(var(--i) * var(--step) + var(--T) + var(--H) + var(--d) * var(--peek));pointer-events:none}
 .card{position:sticky;top:var(--T);margin:var(--T) auto 0;height:calc(var(--H) + var(--d) * var(--peek));width:min(100% - 32px,760px);display:flex;flex-direction:column;padding:clamp(20px,4.5vw,44px);text-decoration:none;pointer-events:auto;border-radius:2px}
 .card>.body{display:flex;flex-direction:column;height:calc(100% - var(--d) * var(--peek))}
