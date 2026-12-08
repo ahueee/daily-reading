@@ -75,12 +75,15 @@ h1{font-family:var(--serif);font-weight:400;font-size:18px;line-height:1.4;margi
   const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '#';
   const wk = ['日','一','二','三','四','五','六'];
   const fmt = d => { const [y,m,dd] = d.split('-').map(Number); return `${m}月${dd}日（${wk[new Date(y,m-1,dd).getDay()]}）`; };
-  const palette = [
-    {bg:'#d8ff00', fg:'#000'},
-    {bg:'#66006f', fg:'#fff'},
-    {bg:'#ff6b4a', fg:'#000'},
-    {bg:'#ffffff', fg:'#000'},
-    {bg:'#2438ff', fg:'#fff'}
+  const palettes = [
+    [['#d8ff00','#000'],['#66006f','#fff'],['#ff6b4a','#000'],['#ffffff','#000'],['#2438ff','#fff']],
+    [['#ffd23f','#000'],['#0b5d3b','#fff'],['#ff8fb1','#000'],['#f4efe6','#000'],['#1b1b1b','#fff']],
+    [['#1f3dff','#fff'],['#c9f0ff','#000'],['#ff4f00','#000'],['#fff3d6','#000'],['#0a2342','#fff']],
+    [['#ff3e8a','#000'],['#2b0a3d','#fff'],['#e8ff59','#000'],['#7b2cbf','#fff'],['#ffc2d1','#000']],
+    [['#e2552d','#000'],['#f6e3c5','#000'],['#2f4b3a','#fff'],['#ffb000','#000'],['#13294b','#fff']],
+    [['#00c89b','#000'],['#14213d','#fff'],['#ff7a59','#000'],['#fdfcdc','#000'],['#6b4eff','#fff']],
+    [['#ff2a1f','#000'],['#f2f2ed','#000'],['#111111','#fff'],['#ffe14d','#000'],['#0047bb','#fff']],
+    [['#b8e0ff','#000'],['#2d2a8a','#fff'],['#ffd1dc','#000'],['#0f6b5c','#fff'],['#ff9f43','#000']]
   ];
   const stack = document.getElementById('stack');
 
@@ -89,12 +92,14 @@ h1{font-family:var(--serif);font-weight:400;font-size:18px;line-height:1.4;margi
     const today = days[0];
     if (!today) { stack.innerHTML = '<p class="empty wrap">今天還沒有推薦。</p>'; return; }
     document.getElementById('headline').textContent = fmt(today.date);
+    const [py,pm,pd] = today.date.split('-').map(Number);
+    const pal = palettes[Math.floor(Date.UTC(py,pm-1,pd)/864e5) % palettes.length];
     const n = today.picks.length;
     stack.style.setProperty('--n', n);
     stack.innerHTML = today.picks.map((p, i) => {
-      const c = palette[i % palette.length];
+      const [bg, fg] = pal[i % pal.length];
       const d = Math.min(i, 3);
-      return `<div class="lane" style="--i:${i};--d:${d};z-index:${100 - i}"><a class="card" href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener" style="background:${c.bg};color:${c.fg}"><div class="body">
+      return `<div class="lane" style="--i:${i};--d:${d};z-index:${100 - i}"><a class="card" href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener" style="background:${bg};color:${fg}"><div class="body">
         <div class="top"><span><span class="num">0${i + 1}</span>　<span class="src">${esc(p.source)}</span></span><span class="tag">${esc(p.tag)}</span></div>
         <h2>${esc(p.title)}</h2>
         <p class="sum">${esc(p.summary)}</p>
