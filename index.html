@@ -37,17 +37,19 @@ h1{font-family:var(--serif);font-weight:400;font-size:18px;line-height:1.4;margi
 .card{position:sticky;top:var(--T);margin:var(--T) auto 0;height:calc(var(--H) + var(--d) * var(--peek));width:min(100% - 32px,760px);display:flex;flex-direction:column;padding:clamp(20px,4.5vw,44px);text-decoration:none;pointer-events:auto;border-radius:2px}
 .card>.body{display:flex;flex-direction:column;height:calc(100% - var(--d) * var(--peek))}
 .card:focus-visible{outline:3px solid #000;outline-offset:4px}
+.card{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.card:active .go,.card:hover .go{text-decoration:underline;text-underline-offset:4px}
 .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;line-height:1.4}
 .num{font-family:var(--serif);font-size:18px}
 .src{font-weight:500}
 .tag{white-space:nowrap;opacity:.85}
-.card h2{font-family:var(--serif);font-weight:400;font-size:clamp(26px,5.6vw,44px);line-height:1.2;letter-spacing:-.01em;margin:auto 0 0;padding-top:24px;text-wrap:balance}
-.sum{margin:18px 0 0;font-size:16px;line-height:1.65;max-width:36em}
+.card h2{font-family:var(--serif);font-weight:400;font-size:clamp(26px,5.6vw,44px);line-height:1.2;letter-spacing:-.01em;margin:auto 0 0;padding-top:24px;text-wrap:balance;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.sum{margin:18px 0 0;font-size:16px;line-height:1.65;max-width:36em;display:-webkit-box;-webkit-line-clamp:8;-webkit-box-orient:vertical;overflow:hidden}
 .foot{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-top:22px;padding-top:14px;border-top:1px solid currentColor;font-size:14px}
 .go{font-weight:500;white-space:nowrap}
 .archive{padding:clamp(64px,10vw,120px) 0 72px}
 .archive h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 28px}
-.day{margin-bottom:40px}
+.day{margin-bottom:40px;content-visibility:auto;contain-intrinsic-size:auto 600px}
 .day h4{font-size:14px;font-weight:500;margin:0 0 12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
 .item{display:flex;flex-direction:column;background:#fff;padding:20px 18px;text-decoration:none;min-height:190px}
@@ -60,12 +62,12 @@ h1{font-family:var(--serif);font-weight:400;font-size:18px;line-height:1.4;margi
 </head>
 <body>
 <div class="wrap">
-  <div class="bar"><div class="mark">Daily<br>Five</div><a class="btn" href="#archive">過去的推薦</a></div>
+  <div class="bar"><div class="mark" translate="no">Daily<br>Five</div><a class="btn" href="#archive">過去的推薦</a></div>
   <section class="hero">
     <h1 id="headline"></h1>
   </section>
 </div>
-<div class="stack" id="stack"><p class="empty wrap">正在載入今天的推薦…</p></div>
+<div class="stack" id="stack" aria-live="polite"><p class="empty wrap">正在載入今天的推薦…</p></div>
 <div class="wrap">
   <section class="archive" id="archive"><h3>過去的推薦</h3><div id="pastList"><p class="empty">這裡會累積每天的推薦。</p></div></section>
 </div>
