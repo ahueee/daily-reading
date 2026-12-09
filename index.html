@@ -90,7 +90,7 @@ h1{font-family:var(--serif);font-weight:400;font-size:18px;line-height:1.4;margi
   const stack = document.getElementById('stack');
   const API = 'https://daily-sip.dailysip.workers.dev';
   const km = location.hash.match(/^#k=([0-9a-f]{32})$/);
-  if (km) { localStorage.setItem('sipKey', km[1]); history.replaceState(null, '', location.pathname); }
+  if (km) { localStorage.setItem('sipKey', km[1]); if (navigator.standalone || matchMedia('(display-mode: standalone)').matches) history.replaceState(null, '', location.pathname); }
   const key = localStorage.getItem('sipKey');
   const readLocal = new Set(JSON.parse(localStorage.getItem('sipRead') || '[]'));
   const byUrl = new Map();
