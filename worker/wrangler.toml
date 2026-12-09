@@ -1,0 +1,11 @@
+name = "daily-sip"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[triggers]
+crons = ["0 20 * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "daily-sip"
+database_id = "dde0ef78-3b95-4acd-a116-c0104c11235a"

@@ -69,7 +69,7 @@ h1{font-family:var(--serif);font-weight:400;font-size:18px;line-height:1.4;margi
 </div>
 <div class="stack" id="stack" aria-live="polite"><p class="empty wrap">正在載入今天的推薦…</p></div>
 <div class="wrap">
-  <section class="archive" id="archive"><h3>過去的推薦</h3><div id="pastList"><p class="empty">這裡會累積每天的推薦。</p></div></section>
+  <section class="archive" id="archive"><h3>過去的推薦</h3><div id="pastList"><p class="empty">還沒有讀過的文章。</p></div></section>
 </div>
 <script>
 {
@@ -88,9 +88,27 @@ h1{font-family:var(--serif);font-weight:400;font-size:18px;line-height:1.4;margi
     [['#b8e0ff','#000'],['#2d2a8a','#fff'],['#ffd1dc','#000'],['#0f6b5c','#fff'],['#ff9f43','#000']]
   ];
   const stack = document.getElementById('stack');
+  const API = 'https://daily-sip.dailysip.workers.dev';
+  const km = location.hash.match(/^#k=([0-9a-f]{32})$/);
+  if (km) { localStorage.setItem('sipKey', km[1]); history.replaceState(null, '', location.pathname); }
+  const key = localStorage.getItem('sipKey');
+  const readLocal = new Set(JSON.parse(localStorage.getItem('sipRead') || '[]'));
+  const byUrl = new Map();
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[data-u]');
+    if (!a) return;
+    const p = byUrl.get(a.dataset.u);
+    if (!p) return;
+    readLocal.add(p.url);
+    localStorage.setItem('sipRead', JSON.stringify([...readLocal]));
+    if (!key) return;
+    fetch(API + '/click', { method: 'POST', keepalive: true,
+      body: JSON.stringify({ key, date: p.date, url: p.url, source: p.source, tag: p.tag, slot: p.slot }) }).catch(() => {});
+  });
 
   const render = data => {
     const days = (data.days || []).slice().sort((a, b) => b.date.localeCompare(a.date));
+    days.forEach(d => d.picks.forEach(p => byUrl.set(p.url, { ...p, date: d.date })));
     const today = days[0];
     if (!today) { stack.innerHTML = '<p class="empty wrap">今天還沒有推薦。</p>'; return; }
     document.getElementById('headline').textContent = fmt(today.date);
@@ -101,7 +119,7 @@ h1{font-family:var(--serif);font-weight:400;font-size:18px;line-height:1.4;margi
     stack.innerHTML = today.picks.map((p, i) => {
       const [bg, fg] = pal[i % pal.length];
       const d = Math.min(i, 3);
-      return `<div class="lane" style="--i:${i};--d:${d};z-index:${100 - i}"><a class="card" href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener" style="background:${bg};color:${fg}"><div class="body">
+      return `<div class="lane" style="--i:${i};--d:${d};z-index:${100 - i}"><a class="card" data-u="${esc(p.url)}" href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener" style="background:${bg};color:${fg}"><div class="body">
         <div class="top"><span><span class="num">0${i + 1}</span>　<span class="src">${esc(p.source)}</span></span><span class="tag">${esc(p.tag)}</span></div>
         <h2>${esc(p.title)}</h2>
         <p class="sum">${esc(p.summary)}</p>
@@ -109,13 +127,18 @@ h1{font-family:var(--serif);font-weight:400;font-size:18px;line-height:1.4;margi
       </div></a></div>`;
     }).join('');
 
-    const past = days.slice(1);
-    if (past.length) {
-      document.getElementById('pastList').innerHTML = past.map(d => `
+    const showPast = read => {
+      const past = days.slice(1).map(d => ({ ...d, picks: d.picks.filter(p => read.has(p.url)) })).filter(d => d.picks.length);
+      document.getElementById('pastList').innerHTML = !past.length ? '<p class="empty">還沒有讀過的文章。</p>' : past.map(d => `
         <div class="day"><h4>${esc(fmt(d.date))}</h4><div class="grid">
-          ${d.picks.map(p => `<a class="item" href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener"><small>${esc(p.source)}・${esc(p.tag)}</small><b>${esc(p.title)}</b><span>讀原文 →</span></a>`).join('')}
+          ${d.picks.map(p => `<a class="item" data-u="${esc(p.url)}" href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener"><small>${esc(p.source)}・${esc(p.tag)}</small><b>${esc(p.title)}</b><span>讀原文 →</span></a>`).join('')}
         </div></div>`).join('');
-    }
+    };
+    showPast(readLocal);
+    fetch(API + '/read', { cache: 'no-store' })
+      .then(r => r.ok ? r.json() : [])
+      .then(rows => { rows.forEach(r => readLocal.add(r.url)); showPast(readLocal); })
+      .catch(() => {});
   };
 
   fetch('picks.json', {cache: 'no-store'})
