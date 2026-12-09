@@ -1,6 +1,56 @@
 {
   "days": [
     {
+      "date": "2026-12-09",
+      "picks": [
+        {
+          "slot": "固定清單",
+          "tag": "藝術教育",
+          "source": "PAR 表演藝術",
+          "published": "2026-12-05",
+          "title": "東京大學開設實驗性藝術學校 2026年秋季首度開課",
+          "summary": "東京大學推出藝術教育計畫「東京大學Ars Nova」，主張把藝術拆回身體、聲音、記錄等具體的「術」再重新串連，每年最多收約 50 名學員，結業證書不屬於正規學位。課程分為必修、實作反思與作品公開三類，由不同背景的講師共同授課。可以參考它怎麼把創作訓練和跨領域連結放進同一套課程。",
+          "url": "https://par.npac-ntch.org/tw/article/doc/HNUD4ARPDA"
+        },
+        {
+          "slot": "固定清單",
+          "tag": "創作與設計",
+          "source": "Shopping Design",
+          "published": "2026-12-07",
+          "title": "創作，會活得比我們久——專訪蛋堡 ╳ 王宗欣談《運河》專輯設計：同月同日生的，任性的人們",
+          "summary": "蛋堡與設計師王宗欣談《運河》專輯的設計過程，數位版被做成像素風敘事 RPG 遊戲「運河 幻の南都」，製作時程比原訂延長近一年。過程中蛋堡不妥協，團隊則以創作的心情與他合作，而不只是提供設計服務。可對照你在製作端如何處理創作者與團隊之間的拉扯。",
+          "url": "https://www.shoppingdesign.com.tw/post/view/14013"
+        },
+        {
+          "slot": "固定清單",
+          "tag": "新媒體趨勢",
+          "source": "數位時代",
+          "published": "2026-11-30",
+          "title": "電子報熱潮降溫！Substack爆高層出走潮、Beehiiv營收失利，AI摘要成開信率大敵",
+          "summary": "根據《華爾街日報》報導，Substack 營收成長放緩、多名高層離職，Beehiiv 第三季營收未達標且註冊數下滑近 22%。AI 代理與信箱內建摘要壓縮了電子報閱讀時間，開信率從 34% 降到 33%。可以看出 AI 摘要如何改變內容觸及觀眾的方式。",
+          "url": "https://www.bnext.com.tw/article/93268/newsletter-boom-slowing-substack-beehiiv"
+        },
+        {
+          "slot": "不限來源",
+          "tag": "光藝術",
+          "source": "WalkerLand 窩客島",
+          "published": "2026-10-25",
+          "title": "東京teamLab夜間限定30天！400年日式庭園變身發光森林，樹木會感應人群、光影跟著移動，5大作品必看",
+          "summary": "teamLab 在東京濱離宮恩賜庭園舉辦 30 天夜間光影展（2026/11/25–12/24），裝置與樹木會因人群靠近、風雨而發光、發聲並產生連鎖反應。文章介紹五件主要作品，並附上開放時間與預約制票價。這篇發表日期超過 30 天，是因為近期找不到合適的替代文章；可以參考它怎麼把歷史庭園做成互動光環境。",
+          "url": "https://www.walkerland.com.tw/subject/view/425445"
+        },
+        {
+          "slot": "不限來源",
+          "tag": "AI 趨勢",
+          "source": "科技新報",
+          "published": "2026-12-09",
+          "title": "李飛飛出任 AMD 首席科學家首發聲：AI 治理落後技術發展、籲建公共算力獨立檢驗",
+          "summary": "李飛飛在 Fortune Brainstorm AI 論壇指出，美國缺乏檢驗前沿實驗室成果的有效機制，主張建立公共算力讓大學研究人員能獨立測試前沿模型。她也提到 AI 代理能力已相當強大，World Labs 將持續聚焦世界模型與機器人。世界模型與空間智慧的方向，和你關注的即時渲染與互動創作相關。",
+          "url": "https://infosecu.technews.tw/2026/12/09/fei-fei-li-amd-three-weeks-us-lacks-frontier-ai-evaluation/"
+        }
+      ]
+    },
+    {
       "date": "2026-12-08",
       "picks": [
         {
