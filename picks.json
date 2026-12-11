@@ -1,6 +1,56 @@
 {
   "days": [
     {
+      "date": "2026-12-12",
+      "picks": [
+        {
+          "slot": "固定清單",
+          "tag": "策展人訪談",
+          "source": "Shopping Design",
+          "published": "2026-12-11",
+          "title": "「身體」是測量真實的唯一量尺：專訪東京森美術館館長片岡真實，從《藤本壯介建築展》談策展哲學",
+          "summary": "森美術館館長片岡真實陪同《藤本壯介建築展》來台，談展場加入手稿與施工圖，並讓多數模型不設保護罩，讓觀眾以身體感受尺度。她以日式高湯比喻策展，認為策展人要提取創作的核心本質，也強調 AI 時代實體現場不可取代。可作為展覽企劃與觀眾體驗設計的參考。",
+          "url": "https://www.shoppingdesign.com.tw/post/view/14026"
+        },
+        {
+          "slot": "固定清單",
+          "tag": "參與式體驗",
+          "source": "PAR 表演藝術",
+          "published": "2026-12-03",
+          "title": "5年之後，旅程才正要開始：柏林洪堡論壇「洪堡進行中」核心團隊的回望",
+          "summary": "柏林洪堡論壇的「洪堡進行中」邀請國際藝術家與一所中學學生共同創作，5 年間累計 71 人參與。團隊談到課程時間、場館製作流程與學校制度的衝突，以及學生意見如何逐步進入決策。可參考長期參與式計畫在機構內的協作與評估難題。",
+          "url": "https://par.npac-ntch.org/tw/article/doc/HO9Q7W2QBZ"
+        },
+        {
+          "slot": "固定清單",
+          "tag": "AI 硬體",
+          "source": "泛科學",
+          "published": "2026-12-03",
+          "title": "GPU 快被取代了？ASIC 陣營有誰能與輝達一戰？",
+          "summary": "雲端大廠一邊採購輝達晶片，一邊自行研發 AI 專用 ASIC，部分原因是資料中心耗電審查日趨嚴格。文章說明 TPU 以脈動陣列設計減少資料搬運，輝達則靠 CUDA 生態系與 NVLink 機櫃維持優勢。可理解即時渲染與 AI 影像背後的算力走向。",
+          "url": "https://pansci.asia/archives/382969"
+        },
+        {
+          "slot": "不限來源",
+          "tag": "空間體驗設計",
+          "source": "500輯",
+          "published": "2026-12-11",
+          "title": "Louis Vuitton全球最大旗艦店香港開幕！OMA打造11大展廳收藏LV 170年設計史",
+          "summary": "LV The Place Hong Kong 於 12 月 12 日在 K11 MUSEA 開幕，兩層空間整合專門店、展覽、咖啡廳與巧克力專門店。由 OMA 重松象平主導設計 11 個主題展廳，以旅行硬箱與工藝展示回顧品牌 170 年歷程。可看品牌體驗空間如何結合展覽敘事與零售。",
+          "url": "https://500times.udn.com/wtimes/story/120842/9934852"
+        },
+        {
+          "slot": "不限來源",
+          "tag": "AI 趨勢",
+          "source": "科技新報",
+          "published": "2026-12-11",
+          "title": "Anthropic 研究：AI 兩年內恐在多數認知領域超越人類",
+          "summary": "Anthropic 經濟學家指出，隨著 AI 自主完成更多研發工作，最快 2028 年底可能在程式、數學、生物學與經濟學等領域大幅超越人類。報告假設遞迴式自我改進日益普及，並承認數據存在不確定性。",
+          "url": "https://technews.tw/2026/12/11/ai-could-surpass-human-capabilities-by-late-2028-anthropic-economists/"
+        }
+      ]
+    },
+    {
       "date": "2026-12-11",
       "picks": [
         {
